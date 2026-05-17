@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <head>
+
+<meta charset="UTF-8">
+
+<title>Advanced Calculator</title>
+
+<style>
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+font-family:Arial;
+
+background:linear-gradient(
+135deg,
+#0f2027,
+#203a43,
+#2c5364
+);
+
+overflow:hidden;
+
+}
+
+/* Calculator Box */
+
+.calculator{
+
+background:rgba(255,255,255,0.1);
+
+backdrop-filter:blur(12px);
+
+-webkit-backdrop-filter:blur(12px);
+
+padding:25px;
+
+border-radius:25px;
+
+width:320px;
+
+border:1px solid rgba(255,255,255,0.2);
+
+box-shadow:0px 0px 25px rgba(0,255,255,0.5);
+
+animation:glow 2s infinite alternate;
+
+}
+
+/* Display Screen */
+
+#display{
+
+width:100%;
+
+height:70px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+background:rgba(0,0,0,0.4);
+
+color:white;
+
+font-size:32px;
+
+text-align:right;
+
+padding:10px;
+
+box-sizing:border-box;
+
+margin-bottom:20px;
+
+box-shadow:inset 0px 0px 10px rgba(255,255,255,0.1);
+
+}
+
+/* Buttons */
+
+button{
+
+width:68px;
+
+height:68px;
+
+margin:4px;
+
+font-size:22px;
+
+font-weight:bold;
+
+border:none;
+
+border-radius:18px;
+
+background:linear-gradient(
+45deg,
+#00f5ff,
+#00d9ff
+);
+
+color:black;
+
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:0px 0px 15px rgba(0,255,255,0.7);
+
+animation:float 2s infinite alternate;
+
+}
+
+/* Hover Effect */
+
+button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0px 0px 30px cyan;
+
+background:linear-gradient(
+45deg,
+#7df9ff,
+#00ffff
+);
+
+}
+
+/* Equal Button */
+
+.equal{
+
+background:linear-gradient(
+45deg,
+#ff416c,
+#ff4b2b
+);
+
+}
+
+/* Clear Button */
+
+.clear{
+
+background:linear-gradient(
+45deg,
+#f7971e,
+#ffd200
+);
+
+color:black;
+
+}
+
+/* Backspace Button */
+
+.back{
+
+background:linear-gradient(
+45deg,
+#8e2de2,
+#4a00e0
+);
+
+}
+
+/* Glow Animation */
+
+@keyframes glow{
+
+from{
+
+box-shadow:0px 0px 15px rgba(0,255,255,0.4);
+
+}
+
+to{
+
+box-shadow:0px 0px 35px rgba(0,255,255,0.9);
+
+}
+
+}
+
+/* Floating Buttons */
+
+@keyframes float{
+
+from{
+
+transform:translateY(0px);
+
+}
+
+to{
+
+transform:translateY(-4px);
+
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<br>
+
+<button onclick="clearDisplay()" class="clear">
+C
+</button>
+
+<button onclick="backspace()" class="back">
+⌫
+</button>
+
+<button onclick="append('/')">
+÷
+</button>
+  <button onclick="append('%')">
+%
+  </button>
+
+<button onclick="append('*')">
+×
+</button>
+
+<br>
+
+<button onclick="append('7')">
+7
+</button>
+
+<button onclick="append('8')">
+8
+</button>
+
+<button onclick="append('9')">
+9
+</button>
+
+<button onclick="append('-')">
+-
+</button>
+
+<br>
+
+<button onclick="append('4')">
+4
+</button>
+
+<button onclick="append('5')">
+5
+</button>
+
+<button onclick="append('6')">
+6
+</button>
+
+<button onclick="append('+')">
++
+</button>
+
+<br>
+
+<button onclick="append('1')">
+1
+</button>
+
+<button onclick="append('2')">
+2
+</button>
+
+<button onclick="append('3')">
+3
+</button>
+
+<button onclick="calculate()" class="equal">
+=
+</button>
+
+<br>
+
+<button onclick="append('0')">
+0
+</button>
+
+<button onclick="append('.')">
+.
+</button>
+  <button onclick="square()">
+x²
+  </button>
+  <button onclick="sqrt()">
+√
+  </button>
+
+</div>
+
+<script>
+
+function append(value){
+
+document.getElementById("display").value += value;
+
+}
+
+function clearDisplay(){
+
+document.getElementById("display").value = "";
+
+}
+
+function backspace(){
+
+let current =
+document.getElementById("display").value;
+
+document.getElementById("display").value =
+current.slice(0,-1);
+
+}
+  function square(){
+
+let value =
+document.getElementById("display").value;
+
+document.getElementById("display").value =
+value * value;
+
+}
+
+function sqrt(){
+
+let value =
+document.getElementById("display").value;
+
+document.getElementById("display").value =
+Math.sqrt(value);
+
+}
+
+function calculate(){
+
+try{
+
+let result =
+eval(document.getElementById("display").value);
+
+document.getElementById("display").value =
+result;
+
+}
+
+catch(error){
+
+document.getElementById("display").value =
+"Error";
+
+}
+
+}
+
+document.addEventListener("keydown", function(event){
+
+let key = event.key;
+
+if(!isNaN(key) || ['+','-','*','/','.'].includes(key)){
+
+append(key);
+
+}
+
+if(key === "Enter"){
+
+calculate();
+
+}
+
+if(key === "Backspace"){
+
+backspace();
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
